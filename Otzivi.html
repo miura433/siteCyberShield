@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КиберЗащита - Отзывы</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><span class="logo-dot"></span>КиберЗащита</a>
+    <nav>
+      <a class="nav-btn" href="index.html">Главная</a>
+      <a class="nav-btn" href="recommendations.html">Советы</a>
+      <a class="nav-btn" href="Ygrozi.html">Угрозы</a>
+      <a class="nav-btn" href="Gide.html">Гайды</a>
+      <a class="nav-btn active" href="Otzivi.html">Отзывы</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <main>
+      <section>
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2>Отзывы пользователей</h2>
+        </div>
+
+        <p class="hero-body" style="max-width: 840px; margin-bottom: 24px;">Здесь люди делятся опытом после применения рекомендаций сайта. Ниже вы можете оставить свой отзыв.</p>
+
+        <div class="reviews-grid" id="reviews-list">
+          <article class="review-item">
+            <div class="review-head">
+              <span class="review-name">Алексей, 29</span>
+              <span class="review-rating">5/5</span>
+            </div>
+            <p class="review-text">После включения 2FA и замены паролей на уникальные стало намного спокойнее. Отдельно помог гайд по действиям при фишинге.</p>
+          </article>
+
+          <article class="review-item">
+            <div class="review-head">
+              <span class="review-name">Марина, 34</span>
+              <span class="review-rating">5/5</span>
+            </div>
+            <p class="review-text">Сделала резервные копии и поставила менеджер паролей. Настроила все за один вечер по вашим шагам.</p>
+          </article>
+
+          <article class="review-item">
+            <div class="review-head">
+              <span class="review-name">Игорь, 41</span>
+              <span class="review-rating">4/5</span>
+            </div>
+            <p class="review-text">Очень полезный раздел с угрозами. Добавил VPN для публичных сетей, теперь не подключаюсь к открытым Wi-Fi без защиты.</p>
+          </article>
+        </div>
+
+        <div class="review-form-wrap">
+          <h3>Оставить свой отзыв</h3>
+          <form class="review-form" id="review-form">
+            <label for="review-name">Ваше имя</label>
+            <input id="review-name" name="review-name" type="text" placeholder="Например, Анна" required>
+
+            <label for="review-text">Ваш отзыв</label>
+            <textarea id="review-text" name="review-text" placeholder="Расскажите, что было полезно и какие советы вы уже применили" required></textarea>
+
+            <button type="submit">Отправить отзыв</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-brand">КиберЗащита - Руководство по безопасности ПК</div>
+    <div class="footer-note">Информация носит образовательный характер</div>
+  </footer>
+
+  <script>
+    (function () {
+      var REVIEWS_KEY = 'kz-reviews';
+      var reviewsList = document.getElementById('reviews-list');
+      var reviewForm = document.getElementById('review-form');
+
+      function createReviewElement(name, text) {
+        var article = document.createElement('article');
+        article.className = 'review-item';
+
+        var head = document.createElement('div');
+        head.className = 'review-head';
+
+        var nameEl = document.createElement('span');
+        nameEl.className = 'review-name';
+        nameEl.textContent = name;
+
+        var ratingEl = document.createElement('span');
+        ratingEl.className = 'review-rating';
+        ratingEl.textContent = 'Новый';
+
+        var textEl = document.createElement('p');
+        textEl.className = 'review-text';
+        textEl.textContent = text;
+
+        head.appendChild(nameEl);
+        head.appendChild(ratingEl);
+        article.appendChild(head);
+        article.appendChild(textEl);
+
+        return article;
+      }
+
+      function loadSavedReviews() {
+        var raw = localStorage.getItem(REVIEWS_KEY);
+        if (!raw) return;
+
+        var reviews = [];
+        try {
+          reviews = JSON.parse(raw);
+        } catch (e) {
+          return;
+        }
+
+        reviews.forEach(function (item) {
+          reviewsList.insertBefore(
+            createReviewElement(item.name, item.text),
+            reviewsList.firstChild
+          );
+        });
+      }
+
+      function saveReview(name, text) {
+        var reviews = [];
+        var raw = localStorage.getItem(REVIEWS_KEY);
+        if (raw) {
+          try { reviews = JSON.parse(raw); } catch (e) { reviews = []; }
+        }
+        reviews.unshift({ name: name, text: text });
+        localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+      }
+
+      loadSavedReviews();
+
+      reviewForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = document.getElementById('review-name').value.trim();
+        var text = document.getElementById('review-text').value.trim();
+
+        if (!name || !text) return;
+
+        saveReview(name, text);
+        window.location.href = 'thankyou.html';
+      });
+    })();
+  </script>
+</body>
+</html>

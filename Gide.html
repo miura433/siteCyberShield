@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КиберЗащита - Гайды</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><span class="logo-dot"></span>КиберЗащита</a>
+    <nav>
+      <a class="nav-btn" href="index.html">Главная</a>
+      <a class="nav-btn" href="recommendations.html">Советы</a>
+      <a class="nav-btn" href="Ygrozi.html">Угрозы</a>
+      <a class="nav-btn active" href="Gide.html">Гайды</a>
+      <a class="nav-btn" href="Otzivi.html">Отзывы</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <main>
+      <section>
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2>Гайды по проблемам</h2>
+        </div>
+
+        <p class="hero-body" style="max-width: 900px; margin-bottom: 28px;">Выберите проблему кнопкой ниже. Откроется конкретный гайд с действиями, которые нужно выполнить сразу.</p>
+
+        <input class="guide-tab-radio" type="radio" name="guide-problem" id="problem-ransom" checked>
+        <input class="guide-tab-radio" type="radio" name="guide-problem" id="problem-trojan">
+        <input class="guide-tab-radio" type="radio" name="guide-problem" id="problem-phishing">
+        <input class="guide-tab-radio" type="radio" name="guide-problem" id="problem-money">
+
+        <div class="guide-tabs">
+          <div class="guide-controls">
+            <label for="problem-ransom">Шифровальщик</label>
+            <label for="problem-trojan">Троян</label>
+            <label for="problem-phishing">Украли аккаунт</label>
+            <label for="problem-money">Украли деньги</label>
+          </div>
+
+          <div class="guide-panels">
+            <article id="panel-ransom" class="guide-panel">
+              <h3>Если столкнулись с вирусом-шифровальщиком</h3>
+              <p>Цель - остановить распространение и сохранить максимум данных для восстановления.</p>
+              <ul>
+                <li>Сразу отключите интернет и локальную сеть, отсоедините внешние накопители.</li>
+                <li>Не перезагружайте ПК много раз и не удаляйте файлы вручную.</li>
+                <li>Сделайте фото экрана с требованием выкупа и расширениями зашифрованных файлов.</li>
+                <li>Запустите проверку с загрузочного антивирусного диска.</li>
+                <li>Восстанавливайте файлы только из чистых резервных копий.</li>
+                <li>Если заражение глубокое, переустановите систему с форматированием диска.</li>
+              </ul>
+            </article>
+
+            <article id="panel-trojan" class="guide-panel">
+              <h3>Если обнаружен троян или подозрительная активность</h3>
+              <p>Главная задача - изолировать устройство и убрать вредоносное ПО без утечки новых данных.</p>
+              <ul>
+                <li>Отключите интернет и завершите удаленный доступ к компьютеру.</li>
+                <li>Запустите безопасный режим и полное сканирование антивирусом.</li>
+                <li>Проверьте автозагрузку, планировщик задач, расширения браузера и неизвестные программы.</li>
+                <li>С чистого устройства смените пароли от почты, соцсетей и банков.</li>
+                <li>Включите 2FA везде, где это возможно.</li>
+                <li>После очистки обновите ОС и все программы до последних версий.</li>
+              </ul>
+            </article>
+
+            <article id="panel-phishing" class="guide-panel">
+              <h3>Если ввели пароль на фишинговом сайте</h3>
+              <p>Действовать нужно немедленно, пока злоумышленник не закрепился в ваших аккаунтах.</p>
+              <ul>
+                <li>Сразу поменяйте пароль с другого, чистого устройства.</li>
+                <li>Завершите все активные сессии в настройках аккаунта.</li>
+                <li>Включите двухфакторную аутентификацию и сохраните резервные коды.</li>
+                <li>Проверьте почту восстановления, телефон и привязанные устройства.</li>
+                <li>Если пароль был повторно использован, срочно меняйте его и в других сервисах.</li>
+                <li>Проверьте историю входов и удалите подозрительные устройства.</li>
+              </ul>
+            </article>
+
+            <article id="panel-money" class="guide-panel">
+              <h3>Если скомпрометированы банковские данные</h3>
+              <p>При финансовом инциденте каждая минута влияет на шанс вернуть деньги.</p>
+              <ul>
+                <li>Немедленно заблокируйте карту через приложение или горячую линию банка.</li>
+                <li>Сообщите банку о мошеннической операции и попросите запустить оспаривание.</li>
+                <li>Смените пароли в онлайн-банке и на почте, связанной с банком.</li>
+                <li>Отключите автоплатежи и лимиты, проверьте шаблоны переводов.</li>
+                <li>Подайте заявление в киберполицию и сохраните номера обращений.</li>
+                <li>Проверьте устройство антивирусом перед повторным входом в банк.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-brand">КиберЗащита - Руководство по безопасности ПК</div>
+    <div class="footer-note">Информация носит образовательный характер</div>
+  </footer>
+</body>
+</html>
